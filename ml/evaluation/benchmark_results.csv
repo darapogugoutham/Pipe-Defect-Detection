@@ -1,0 +1,5 @@
+model_name,model_type,map_50,map_50_95,precision,recall,avg_inference_time_ms,model_size_mb
+YOLOv5s,yolov5,0.86,0.61,0.88,0.81,32.4,14.1
+SSD MobileNet V2 FPNLite,tfod,0.79,0.52,0.82,0.76,58.7,18.6
+TFLite Edge,tflite,0.75,0.47,0.80,0.71,24.8,6.2
+TFJS Browser,tfjs,0.71,0.44,0.77,0.69,46.5,8.8

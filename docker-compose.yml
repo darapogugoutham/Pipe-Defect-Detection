@@ -1,0 +1,35 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg2://pipevision_user:pipevision_password@db:5432/pipevision
+      STORAGE_DIR: /app/app/storage
+    volumes:
+      - ./backend/app/storage:/app/app/storage
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: pipevision
+      POSTGRES_USER: pipevision_user
+      POSTGRES_PASSWORD: pipevision_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pipevision_db:/var/lib/postgresql/data
+
+volumes:
+  pipevision_db:
